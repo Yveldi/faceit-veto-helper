@@ -1,0 +1,12 @@
+.header {
+    font-weight: 900;
+    font-size: 30px;
+    letter-spacing: -1px;
+    padding-left: 35px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+    word-spacing: 4px;
+    background-color: #0e0e0e;
+    width: 100%;
+
+}

@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&display=swap');
+
+:root,
+input,
+button {
+  font-family: "Geist", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+
+.mono {
+  font-family: "Geist Mono", monospace;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-size: 11px;
+  line-height: 1.4;
+  font-style: normal;
+  color: #e7e8ec;
+}
+
+@keyframes borderSwitch {
+
+  0%,
+  100% {
+    font-weight: 1000;
+    font-size: 22px;
+  }
+
+  50% {
+    font-weight: 500;
+  }
+}
+
+.flashing {
+  animation: borderSwitch 1s infinite;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  background-color: #0a0a0a;
+}
+
+.errorMsg {
+  font-family: "Geist Mono", monospace;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-size: 11px;
+  line-height: 1.4;
+  font-style: normal;
+  color: #ff002b;
+}

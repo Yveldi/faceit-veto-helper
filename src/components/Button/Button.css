@@ -1,0 +1,13 @@
+.viq-button {
+    color: #0a0a0a;
+    display: flex;
+    font-weight: 600;
+    background-color: #ff5500;
+    width: 112.141px;
+    height: 37px;
+    letter-spacing: 0.26px;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    border-radius: 6px;
+}

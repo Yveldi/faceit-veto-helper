@@ -1,0 +1,16 @@
+#resultsContainer {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 16px;
+    padding: 14px;
+    background-color: #15171f;
+    border-radius: 8px;
+}
+
+.center-self {
+    justify-self: center;
+    align-self: center;
+}

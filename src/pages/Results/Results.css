@@ -1,0 +1,16 @@
+.playerCard {
+    margin-top: 20px
+}
+
+.noGames {
+    margin-top: 25px;
+    text-align: center;
+    color: #e7e8ec;
+    font-size: 30px;
+    font-weight: 200;
+}
+
+.noGames > .username {
+    color: #ff5500;
+    font-weight: 700;
+}

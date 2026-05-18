@@ -1,0 +1,8 @@
+#loadingDot {
+    display: flex;
+    align-items: center;
+    gap: 0.25em;
+    color: #ff5500;
+    margin: 5px auto;
+    width: fit-content
+}
