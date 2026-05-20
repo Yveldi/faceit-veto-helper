@@ -16,6 +16,7 @@ import PlayerStats from "../PlayerStats/PlayerStats"
 import { calculatePlayerWinrate } from "../../utils"
 import BanSuggestion from "../BanSuggestion/BanSuggestion"
 import LoadingDot from "../LoadingDot/LoadingDot"
+import { TbUserSquareRounded } from "react-icons/tb"
 
 export default function MatchOverview(props) {
 	let { matchID } = useParams()
@@ -42,6 +43,10 @@ export default function MatchOverview(props) {
 		setRenderedMapThumbnail,
 	] = useState({})
 	const [mainTeam, setMainTeam] = useState(0)
+	const [avatarErrorOne, setAvatarErrorOne] =
+		useState(true)
+	const [avatarErrorTwo, setAvatarErrorTwo] =
+		useState(true)
 
 	useEffect(() => {
 		async function fetchMatch() {
@@ -74,7 +79,7 @@ export default function MatchOverview(props) {
 					const playerList = []
 					for await (const player of team.roster) {
 						await fetchWithRetry(
-							`${faceitAPI}/users/v1/nicknames/${player.nickname}`,
+							`${faceitAPI}/users/v1/users/${player.id}`,
 						)
 							.then((res) => res.json())
 							.then((data) =>
@@ -111,6 +116,8 @@ export default function MatchOverview(props) {
 					teamAvatar[index] = teamMapped.avatar
 					return teamMapped.roster.map(
 						async (player) => {
+							if (!player || !player.nickname)
+								return null
 							if (
 								player.nickname ===
 								props.mainPlayer
@@ -202,6 +209,10 @@ export default function MatchOverview(props) {
 			setRenderTeamAvatar(teamAvatar)
 			setTeamWinProb(teamWinProbTotal)
 			setTeamElo(teamWinProbElo)
+			if (teamAvatar[0] !== undefined)
+				setAvatarErrorOne(false)
+			if (teamAvatar[1] !== undefined)
+				setAvatarErrorTwo(false)
 		}
 		a()
 	}, [teams])
@@ -218,9 +229,23 @@ export default function MatchOverview(props) {
 							renderTeamAvatar[1] && (
 								<>
 									{teams[0].name}
-									<img
-										src={renderTeamAvatar[0]}
-									/>
+									{avatarErrorOne ? (
+										<TbUserSquareRounded
+											style={{
+												width: 70,
+												height: 70,
+											}}
+											className="avatar"
+										/>
+									) : (
+										<img
+											src={renderTeamAvatar[0]}
+											onError={(e) => {
+												console.log(e)
+												setAvatarErrorOne(true)
+											}}
+										/>
+									)}
 								</>
 							)}
 					</span>
@@ -262,9 +287,23 @@ export default function MatchOverview(props) {
 						{renderTeamAvatar &&
 							renderTeamAvatar[1] && (
 								<>
-									<img
-										src={renderTeamAvatar[1]}
-									/>
+									{" "}
+									{avatarErrorTwo ? (
+										<TbUserSquareRounded
+											style={{
+												width: 70,
+												height: 70,
+											}}
+											className="avatar"
+										/>
+									) : (
+										<img
+											src={renderTeamAvatar[1]}
+											onError={(e) =>
+												setAvatarErrorTwo(true)
+											}
+										/>
+									)}
 									{teams[1].name}
 								</>
 							)}

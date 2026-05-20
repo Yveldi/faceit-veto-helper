@@ -32,26 +32,58 @@ export function prettifyMapName(mapName) {
         .join(" ")
 }
 
+let queueChain = Promise.resolve()
+let earliestNextFetch = 0
+let requestCounter = 0
+const MIN_GAP_MS = 400
+const RATE_LIMIT_COOLDOWN_MS = 10_000
+const debugStart = performance.now()
+const tag = () => `t+${(performance.now() - debugStart).toFixed(0).padStart(5)}ms`
+
+async function acquireFetchSlot(reqId, attempt) {
+    const myTurn = queueChain.then(async () => {
+        while (Date.now() < earliestNextFetch) {
+            const waitMs = earliestNextFetch - Date.now()
+            await sleep(waitMs / 1000)
+        }
+        earliestNextFetch = Date.now() + MIN_GAP_MS
+    })
+    queueChain = myTurn.catch(() => {})
+    await myTurn
+}
+
 export async function fetchWithRetry(url) {
     const maxRetries = 10
     const baseWaitTime = 4
     const maxWaitTime = 20
     const retryCodes = [429, 503, 502, 504]
-    await sleep(0.400) // Faceit rate-limits pretty aggressively if I fetch with a higher frequency. If I expect a Retry to be needed, then it is reasonable that this will stop the 429 in the first place.
+    const reqId = ++requestCounter
+    const shortUrl = url.length > 50 ? `...${url.slice(-50)}` : url
+
     for (let i = 0; i < maxRetries; i++) {
+        await acquireFetchSlot(reqId, i)
+
+        const fetchStart = performance.now()
         const response = await fetch(url)
-        if (response.ok) {
+        const fetchMs = (performance.now() - fetchStart).toFixed(0)
+
+        if (response.ok) return response
+        if (response.status === 404) {
             return response
         }
         if (!retryCodes.includes(response.status)) {
-            console.log(`Server error.
-                URL: ${url}
-                Error code: ${response.status}`)
             throw new Error(`Request failed. Code: ${response.status}`)
         }
-        await sleep(Math.min(baseWaitTime * (2 ** i), maxWaitTime))
+        if (response.status === 429) {
+            const retryAfter = Number(response.headers.get("Retry-After"))
+            const cooldownMs = Number.isFinite(retryAfter) && retryAfter > 0
+                ? retryAfter * 1000
+                : RATE_LIMIT_COOLDOWN_MS
+            earliestNextFetch = Math.max(earliestNextFetch, Date.now() + cooldownMs)
+        }
+        const backoff = Math.min(baseWaitTime * (2 ** i), maxWaitTime)
+        await sleep(backoff)
     }
-    console.log(`This URL never stopped returning an error: ${url}`)
     throw new Error("Request timed out.")
 }
 

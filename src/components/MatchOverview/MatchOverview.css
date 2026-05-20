@@ -89,6 +89,7 @@
     }
     .left.teamName {
         justify-content: end;
+        align-items: center;
     }
 }
 

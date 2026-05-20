@@ -44,10 +44,9 @@ export default function Results() {
 	}, [playerInfo])
 
 	if (
-		!playerInfo ||
-		!playerInfo.games ||
-		!playerInfo.games.cs2
-	)
+		playerInfo &&
+		(!playerInfo.games || !playerInfo.games.cs2)
+	) {
 		return (
 			<div className="noGames">
 				<span>
@@ -58,25 +57,30 @@ export default function Results() {
 				</span>
 			</div>
 		)
+	}
 	return (
-		<>
-			<div className="playerCard flex j-center">
-				<PlayerCard
-					player={{
-						...playerInfo,
-						nickname: username,
-					}}
-					elo={playerInfo.games.cs2.faceit_elo}
-					key={playerInfo.id}
-				/>
-			</div>
-			{matchId && (
-				<MatchOverview
-					key={matchId}
-					matchId={matchId}
-					mainPlayer={username}
-				/>
-			)}
-		</>
+		playerInfo &&
+		playerInfo.games &&
+		playerInfo.games.cs2 && (
+			<>
+				<div className="playerCard flex j-center">
+					<PlayerCard
+						player={{
+							...playerInfo,
+							nickname: username,
+						}}
+						elo={playerInfo.games.cs2.faceit_elo}
+						key={playerInfo.id}
+					/>
+				</div>
+				{matchId && (
+					<MatchOverview
+						key={matchId}
+						matchId={matchId}
+						mainPlayer={username}
+					/>
+				)}
+			</>
+		)
 	)
 }
