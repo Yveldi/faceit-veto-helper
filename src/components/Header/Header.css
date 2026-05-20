@@ -8,5 +8,8 @@
     word-spacing: 4px;
     background-color: #0e0e0e;
     width: 100%;
+}
 
+.header > a {
+    text-decoration: none;
 }
