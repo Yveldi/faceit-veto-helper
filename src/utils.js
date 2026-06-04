@@ -1,5 +1,5 @@
 export const faceitAPI = "https://www.faceit.com/api" 
-// export const faceitAPI = "https://faceit-api-proxy.bw-dev.workers.dev"
+
 
 export const defaultMapPool = ['de_dust2', 'de_mirage', 'de_nuke', 'de_ancient', 'de_inferno', 'de_overpass', 'de_anubis', 'de_cache']
 

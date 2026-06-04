@@ -31,11 +31,14 @@ export default function Results() {
 				`${faceitAPI}/match/v1/matches/groupByState?userId=${playerInfo.id}`,
 			)
 			const data = await res.json()
-			if (!data.payload.ONGOING) {
+			const match =
+				data.payload.READY?.[0] ??
+				data.payload.ONGOING?.[0]
+			if (!match) {
 				setMatchId(null)
 				return
 			}
-			setMatchId(data.payload.ONGOING[0].id)
+			setMatchId(match.id)
 		}, 2000)
 
 		return () => {
